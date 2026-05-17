@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can Recycling Project Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP & RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e2e8f0; /* Neutral background behind slides */
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+            padding: 20px 0;
+            place-items: center;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* 1.1 SLIDE CONTAINER */
+        .slide-container {
+            align-items: center;
+            background-color: #ffffff; /* Clean white slide */
+            background-image: radial-gradient(circle at 100% 100%, #ecfdf5 0%, transparent 40%),
+                              radial-gradient(circle at 0% 0%, #f8fafc 0%, transparent 40%);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Open Sans', sans-serif;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* 2. TYPOGRAPHY */
+        .slide-container h1,
+        .slide-container h2,
+        .slide-container h3 {
+            color: #064e3b; /* Deep Forest Green */
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+        }
+
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .number-label,
+        .slide-container .legend li,
+        .slide-container .chart-summary,
+        .slide-container .bar .label,
+        .slide-container th,
+        .slide-container td,
+        .slide-container .bleed-text-side p {
+            color: #334155; /* Slate dark grey for readability */
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Font Sizes */
+        .slide-container h1 { font-size: 72px; font-weight: 800; letter-spacing: -1px; }
+        .slide-container .slide-title { font-size: 42px; font-weight: 700; margin-bottom: 40px; text-align: left; width: 100%; }
+        .slide-container h3 { font-size: 28px; font-weight: 600; margin-bottom: 15px; }
+        
+        .slide-container p,
+        .slide-container li,
+        .slide-container th,
+        .slide-container td { font-size: 20px; }
+
+        .slide-container .subtitle { font-size: 24px; font-weight: 400; color: #475569; margin-top: 20px; }
+
+        /* Structural Core */
+        .slide-container .content-area {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. LAYOUTS */
+        
+        /* Title Layout */
+        .title-layout { text-align: center; max-width: 900px; z-index: 2; }
+        .title-layout hr { border: none; height: 4px; width: 100px; background-color: #10b981; margin: 30px auto; }
+
+        /* Section Title Layout */
+        .section-title-layout { text-align: center; max-width: 800px; }
+        .section-title-layout h2 { font-size: 64px; }
+        .section-title-layout hr { border: none; height: 6px; width: 120px; background-color: #10b981; margin: 0 auto 30px auto; }
+
+        /* Two Column Standard */
+        .two-column { align-items: flex-start; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; width: 100%; }
+        .two-column ul { list-style: none; margin: 0; padding: 0; }
+        .two-column li { position: relative; padding-left: 35px; margin-bottom: 20px; }
+        .two-column li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 2px; color: #10b981; }
+
+        /* Image Wrappers */
+        .image-wrapper { border-radius: 12px; height: 400px; overflow: hidden; width: 100%; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .image-wrapper img { height: 100%; width: 100%; object-fit: cover; }
+        .two-column .image-wrapper img { object-fit: cover; }
+
+        /* Highlighted Numbers */
+        .highlight-numbers-layout > div:first-child { flex: 0 0 40%; text-align: center; border-right: 2px solid #e2e8f0; padding-right: 40px; }
+        .highlight-numbers-layout .number { color: #10b981; font-size: 160px; font-weight: 800; font-family: 'Montserrat', sans-serif; line-height: 1; margin-bottom: 10px; text-shadow: 2px 4px 10px rgba(16, 185, 129, 0.2); }
+        .highlight-numbers-layout .number-label { font-size: 28px; font-weight: 700; color: #064e3b; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Tiled Text With Icons */
+        .tiled-content { align-items: stretch; display: flex; gap: 40px; justify-content: center; width: 100%; }
+        .tile { background-color: #f8fafc; border-top: 6px solid #10b981; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; flex: 1; padding: 40px 30px; text-align: center; transition: transform 0.2s ease; }
+        .tile .icon { color: #10b981; font-size: 56px; margin-bottom: 25px; }
+
+        /* Timeline Layout */
+        .timeline-layout { align-items: stretch; display: flex; height: stretch; justify-content: space-between; position: relative; width: 100%; margin-top: 50px; }
+        .timeline-layout .timeline-line { background-color: #cbd5e1; height: 4px; left: 0; position: absolute; top: 50%; transform: translateY(-2px); width: 100%; z-index: 0; }
+        .timeline-item { position: relative; text-align: center; width: 22%; }
+        .timeline-item::after { background-color: #ffffff; border: 5px solid #10b981; border-radius: 50%; content: ''; height: 24px; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 24px; z-index: 1; }
+        .timeline-item .content-wrapper { left: 0; position: absolute; width: 100%; }
+        .timeline-item:nth-child(odd) .content-wrapper { bottom: 50%; margin-bottom: 30px; }
+        .timeline-item:nth-child(even) .content-wrapper { margin-top: 30px; top: 50%; }
+        .timeline-item h3 { color: #064e3b; font-size: 22px; }
+
+        /* Bleed Image Layout */
+        .slide-container.bleed-image-layout { align-items: start; display: grid; gap: 60px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+        .slide-container.bleed-image-layout > .content-container { padding: 80px 0 80px 80px; display: flex; flex-direction: column; height: 100%; justify-content: center; }
+        .slide-container.bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; }
+        .slide-container.bleed-image-layout img.bleed-image-side { border-radius: 0; display: block; height: 720px; object-fit: cover; object-position: center; width: 100%; }
+
+        /* Doughnut Chart */
+        .doughnut-chart-container { align-items: center; display: flex; gap: 100px; justify-content: center; width: 100%; }
+        .doughnut-chart { border-radius: 50%; height: 400px; width: 400px; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); }
+        .legend { display: flex; flex-direction: column; gap: 20px; list-style: none; margin: 0; padding: 0; }
+        .legend li { align-items: center; display: flex; font-size: 22px; font-weight: 600;}
+        .legend .color-box { border-radius: 6px; height: 28px; margin-right: 20px; width: 28px; }
+
+        /* Bar Chart */
+        .chart-container { display: flex; flex-direction: column; gap: 25px; width: 100%; margin-top: 20px; }
+        .bar { align-items: center; display: flex; gap: 20px; }
+        .bar .label { color: #064e3b; flex: 0 0 120px; font-weight: 700; text-align: right; font-size: 20px; }
+        .bar .bar-inner { background-color: #f1f5f9; border-radius: 8px; flex-grow: 1; height: 50px; overflow: hidden; }
+        .bar .bar-fill { align-items: center; background: linear-gradient(90deg, #34d399, #059669); color: white; display: flex; font-size: 18px; font-weight: 700; height: 100%; justify-content: flex-end; padding-right: 20px; border-radius: 8px; }
+        .chart-summary { font-style: italic; margin-top: 40px; text-align: center; font-size: 22px; color: #475569; }
+
+        /* Table Layout */
+        .table-layout { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .table-layout table { border-collapse: collapse; width: 100%; background-color: #fff; }
+        .table-layout th, .table-layout td { padding: 20px 30px; text-align: left; }
+        .table-layout th { background-color: #064e3b; color: #ffffff; font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .table-layout tr:nth-child(even) { background-color: #f8fafc; }
+        .table-layout tr { border-bottom: 1px solid #e2e8f0; }
+        .table-layout tr:last-child { border-bottom: none; }
+        
+        /* Q&A Layout */
+        .qa-layout { text-align: center; width: 100%; align-self: center; }
+        .qa-layout h2 { font-size: 96px; margin-bottom: 20px; color: #064e3b; }
+        .qa-layout p { font-size: 28px; color: #475569; }
+        .qa-layout .contact-info { color: #064e3b; font-size: 22px; font-weight: 600; margin-top: 50px; background-color: #ecfdf5; display: inline-block; padding: 15px 30px; border-radius: 50px; }
+    </style>
+<style>
+  .lms-source-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #e0e0e0;
+    color: #333333;
+    border-radius: 10px;
+    padding: 4px 4px;
+    font-family: sans-serif;
+    font-size: 10px;
+    pointer-events: none;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+</style><style>
+  :where(.slide-attributions) {
+    padding: 60px;
+  }
+  .attribution-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .attribution-list__item {
+    align-items: center;
+    border-bottom: 1px solid #757575;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: 90px 1fr;
+    padding: 15px 0;
+    margin: 0 !important;
+  }
+  .attribution-list__item::before {
+    display: none;
+  }
+  .attribution-list__item::after {
+    display: none;
+  }
+  .attribution-list__item:last-child {
+    border-bottom: none;
+  }
+  .attribution-list__item .attribution__thumbnail {
+    height: 50px;
+    width: 90px;
+  }
+  .attribution__thumbnail .attribution__thumbnail__image {
+    border-radius: 8px;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .attribution__details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .attribution__details .attribution__raw-url {
+    color: inherit;
+    font-size: 13px;
+    margin: 0;
+    word-break: break-all;
+  }
+  .attribution__details .attribution__title {
+    color: inherit;
+    font-size: 16px;
+    margin: 0;
+  }
+  .attribution__details .attribution__title > .attribution__link {
+    color: #4f46e5;
+    text-decoration: none;
+  }
+</style></head>
+<body>
+
+    <!-- Slide 1: Title_Slide -->
+    <div class="slide-container" id="slide1">
+        <div class="title-layout">
+            <h1>Project Aluma</h1>
+            <hr>
+            <p class="subtitle">Revitalizing our community through sustainable aluminum recycling initiatives. Creating a circular economy for a greener tomorrow.</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Section_Title -->
+    <div class="slide-container" id="slide2">
+        <div class="section-title-layout">
+            <hr>
+            <h2>The Environmental Imperative</h2>
+            <p class="subtitle">Understanding the critical need to rethink our approach to single-use packaging and its holistic impact on our planet.</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: New - The Purpose of Recycling -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">The True Purpose of Recycling</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <p>At its core, recycling is the engine of the <strong>Circular Economy</strong>—a vital shift away from the traditional "take-make-dispose" linear model that dominates global manufacturing.</p>
+                    <ul>
+                        <li><strong>Resource Security:</strong> Preserves finite natural resources by treating post-consumer goods as valuable, harvestable raw materials.</li>
+                        <li><strong>Climate Action:</strong> Drastically reduces greenhouse gas emissions associated with extracting, transporting, and refining virgin ores.</li>
+                        <li><strong>Ecological Preservation:</strong> Mitigates widespread habitat destruction caused by mining and reduces the toxic burden of expanding landfills.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="image-wrapper">
+                        <img alt="Lush green forest canopy representing ecological preservation" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Image_Right_Text_Left (Specific to Aluminum) -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Why Target Aluminum?</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <ul>
+                        <li><strong>Infinite Recyclability:</strong> Unlike plastic, aluminum can be recycled infinitely without any loss of quality or material integrity.</li>
+                        <li><strong>Economic Value:</strong> It is the most valuable material in the recycling bin, often subsidizing the recycling costs of less valuable materials.</li>
+                        <li><strong>Landfill Reduction:</strong> Billions of cans end up in landfills annually. Diverting them saves space and prevents soil contamination.</li>
+                        <li><strong>Rapid Turnaround:</strong> A recycled can is back on the shelf as a brand new can in as little as 60 days.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="image-wrapper">
+                        <img alt="Pile of crushed aluminum cans waiting for recycling" src="https://preview.redd.it/barn-full-of-can-update-v0-yfwvfy7z39xg1.jpg?width=640&amp;crop=smart&amp;auto=webp&amp;s=1897e2affe3640338c5b3671b4684b864168b204">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Highlighted_Numbers -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">The Power of Recycling</h2>
+        <div class="content-area">
+            <div class="two-column highlight-numbers-layout" style="align-items: center;">
+                <div>
+                    <div class="number">95%</div>
+                    <div class="number-label">Energy Saved</div>
+                </div>
+                <div>
+                    <h3>Massive Energy Efficiency</h3>
+                    <p>Recycling aluminum cans saves 95% of the energy required to make the same amount of aluminum from its virgin source, bauxite ore.</p>
+                    <p>To put this in perspective: recycling just one single aluminum can saves enough energy to power a television for up to three hours.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: New - Modern Information/Technology -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Recycling in the Modern Era</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>AI &amp; Robotics</h3>
+                    <p>Modern Material Recovery Facilities (MRFs) now utilize computer vision and AI-guided robotic arms to sort complex waste streams with up to 99% accuracy.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-wifi"></i></div>
+                    <h3>IoT Smart Bins</h3>
+                    <p>Sensor-equipped bins monitor fill levels in real-time, allowing logistics teams to optimize collection routes, drastically saving fuel and reducing fleet emissions.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-link"></i></div>
+                    <h3>Supply Traceability</h3>
+                    <p>Advanced tracking systems and blockchain tech are being adopted to verify material lifecycles, ensuring collected recyclables transparently re-enter the market.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Tiled_Text_With_Icons (Objectives) -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Core Project Objectives</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Educate</h3>
+                    <p>Launch community workshops and school programs to raise awareness about the environmental benefits and proper sorting techniques for aluminum.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-recycle"></i></div>
+                    <h3>Collect</h3>
+                    <p>Deploy strategically placed, highly visible collection bins in high-traffic public areas, parks, and local business centers.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-industry"></i></div>
+                    <h3>Process</h3>
+                    <p>Establish partnerships with local processing facilities to ensure collected materials are efficiently bailed and sold back into the supply chain.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: New - Anatomy of Modern Projects -->
+    <div class="slide-container bleed-image-layout" id="slide8">
+        <div class="content-container">
+            <h2 class="slide-title">Anatomy of Modern Initiatives</h2>
+            <div class="content-area" style="align-items: flex-start; text-align: left;">
+                <div class="bleed-text-side">
+                    <p>Today's successful sustainability projects go far beyond simply placing bins on street corners. They actively integrate human behavioral science and economic incentives.</p>
+                    <ul style="margin-top: 20px; list-style: none; padding: 0;">
+                        <li style="position: relative; padding-left: 25px; margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; position: absolute; left: 0; top: 4px;"></i><strong>Deposit Return Schemes:</strong> Modern projects integrate with micro-deposits to directly financially incentivize returns.</li>
+                        <li style="position: relative; padding-left: 25px; margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; position: absolute; left: 0; top: 4px;"></i><strong>Gamification:</strong> Utilizing mobile apps to track individual or neighborhood recycling metrics, fostering healthy civic competition.</li>
+                        <li style="position: relative; padding-left: 25px; margin-bottom: 15px;"><i class="fa-solid fa-check" style="color: #10b981; position: absolute; left: 0; top: 4px;"></i><strong>Hyper-Local Processing:</strong> Reducing the carbon footprint of recycling by establishing micro-processing hubs inside the community.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="image-container">
+            <img class="bleed-image-side" alt="Modern clean recycling bins lined up" src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=800&q=80">
+        </div>
+    </div>
+
+    <!-- Slide 9: Section_Title (Implementation) -->
+    <div class="slide-container" id="slide9">
+        <div class="section-title-layout">
+            <hr>
+            <h2>Implementation Strategy</h2>
+            <p class="subtitle">A structured, four-phase approach to rolling out the recycling infrastructure and community integration.</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: Timeline -->
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">Phased Rollout Plan</h2>
+        <div class="content-area">
+            <div class="timeline-layout">
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Phase 1: Setup</h3>
+                        <p>Procurement of dedicated collection bins and mapping of optimal placement locations across the city.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Phase 2: Outreach</h3>
+                        <p>Launch of the public awareness campaign, including social media, local radio, and community town halls.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Phase 3: Launch</h3>
+                        <p>Official deployment of bins and commencement of weekly collection routes by logistics partners.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Phase 4: Review</h3>
+                        <p>Data analysis of collection volumes, financial review, and optimization of routes for Year 2 expansion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Bleed_Image_Right (Community) -->
+    <div class="slide-container bleed-image-layout" id="slide11">
+        <div class="content-container">
+            <h2 class="slide-title">Community Engagement</h2>
+            <div class="content-area" style="align-items: flex-start; text-align: left;">
+                <div class="bleed-text-side">
+                    <p>The success of Project Aluma relies entirely on active community participation. We are building a coalition of local schools, volunteer groups, and businesses.</p>
+                    <p>By transforming recycling from a chore into a community-driven event, we foster a shared sense of environmental stewardship and civic pride.</p>
+                    <p>Monthly "Can Drive" events will gamify the process, offering neighborhood awards and increasing overall collection volumes organically.</p>
+                </div>
+            </div>
+        </div>
+        <div class="image-container">
+            <img class="bleed-image-side" alt="Diverse group of community volunteers recycling outdoor sunny day" src="https://static.vecteezy.com/system/resources/thumbnails/070/863/407/small/diverse-community-volunteers-working-together-to-clean-up-a-local-park-photo.jpg">
+        </div>
+    </div>
+
+    <!-- Slide 12: Doughnut_Chart_For_Proportions -->
+    <div class="slide-container" id="slide12">
+        <h2 class="slide-title">Targeting the Waste Stream</h2>
+        <div class="content-area">
+            <div class="chart-container">
+                <div class="doughnut-chart-container">
+                    <div class="doughnut-chart" style="background: conic-gradient(#059669 0% 12%, #cbd5e1 12% 45%, #94a3b8 45% 75%, #64748b 75% 100%);"></div>
+                    <ul class="legend">
+                        <li><div class="color-box" style="background-color: #059669;"></div>Aluminum (Target: 12%)</li>
+                        <li><div class="color-box" style="background-color: #cbd5e1;"></div>Paper/Cardboard (33%)</li>
+                        <li><div class="color-box" style="background-color: #94a3b8;"></div>Plastics (30%)</li>
+                        <li><div class="color-box" style="background-color: #64748b;"></div>Organic/Other (25%)</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="chart-summary">Currently, aluminum makes up a significant, recoverable portion of public waste. Our goal is to isolate and capture this 12% segment entirely through dedicated bins.</p>
+        </div>
+    </div>
+
+    <!-- Slide 13: Bar_Chart_For_Comparisons -->
+    <div class="slide-container" id="slide13">
+        <h2 class="slide-title">Projected Collection Volume (Tons)</h2>
+        <div class="content-area">
+            <div class="chart-container">
+                <div class="bar">
+                    <div class="label">Quarter 1</div>
+                    <div class="bar-inner"><div class="bar-fill" style="width: 25%;">2.5 Tons</div></div>
+                </div>
+                <div class="bar">
+                    <div class="label">Quarter 2</div>
+                    <div class="bar-inner"><div class="bar-fill" style="width: 45%;">4.5 Tons</div></div>
+                </div>
+                <div class="bar">
+                    <div class="label">Quarter 3</div>
+                    <div class="bar-inner"><div class="bar-fill" style="width: 70%;">7.0 Tons</div></div>
+                </div>
+                <div class="bar">
+                    <div class="label">Quarter 4</div>
+                    <div class="bar-inner"><div class="bar-fill" style="width: 95%;">9.5 Tons</div></div>
+                </div>
+            </div>
+            <p class="chart-summary">We anticipate steady growth quarter-over-quarter as public awareness increases and additional collection bins are deployed across secondary target zones.</p>
+        </div>
+    </div>
+
+    <!-- Slide 14: Table -->
+    <div class="slide-container" id="slide14">
+        <h2 class="slide-title">Initial Resource Allocation</h2>
+        <div class="content-area">
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Est. Cost</th>
+                            <th>Funding Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Infrastructure</strong></td>
+                            <td>150 specialized outdoor aluminum collection bins</td>
+                            <td>$12,500</td>
+                            <td>Secured (Grant)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Logistics</strong></td>
+                            <td>Weekly collection vehicle leasing and fuel (Year 1)</td>
+                            <td>$8,200</td>
+                            <td>Pending Sponsor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing</strong></td>
+                            <td>Signage, social media ads, and educational flyers</td>
+                            <td>$3,500</td>
+                            <td>Secured (Local Gov)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Processing</strong></td>
+                            <td>Initial sorting facility fees and baling equipment</td>
+                            <td>$5,000</td>
+                            <td>Secured (Partner)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Q&A -->
+    <div class="slide-container" id="slide15">
+        <div class="qa-layout">
+            <h2>Join the Movement</h2>
+            <p>Help us close the loop on aluminum recycling in our community.</p>
+            <div class="contact-info">
+                <i class="fa-solid fa-leaf" style="margin-right: 10px;"></i> projectaluma.org | partner@projectaluma.org
+            </div>
+        </div>
+    </div>
+
+
+<div class="slide-container slide-attributions" id="slide-attributions-1"><h2 class="slide-title">Image Sources</h2><div class="content-area"><ul class="attribution-list"><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkY2HVHimy44aGXYF2bETUuyrMNh39szzXazVUG0uGOil3LPmaTDBkmiwRqL63" alt="Thumbnail for www.reddit.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://preview.redd.it/barn-full-of-can-update-v0-yfwvfy7z39xg1.jpg?width=640&amp;crop=smart&amp;auto=webp&amp;s=1897e2affe3640338c5b3671b4684b864168b204</p><p class="attribution__title">Source: <a href="https://www.reddit.com/r/ScrapMetal/comments/1sv06x7/barn_full_of_can_update/" target="_blank" class="attribution__link">www.reddit.com</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQx_1AUz_DsaKmZY5QncoHOCIfhWhEGiWN3_4P2Wzoqnh1nOS-PjsMrUVFmxUyF" alt="Thumbnail for www.vecteezy.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://static.vecteezy.com/system/resources/thumbnails/070/863/407/small/diverse-community-volunteers-working-together-to-clean-up-a-local-park-photo.jpg</p><p class="attribution__title">Source: <a href="https://www.vecteezy.com/free-photos/community-clean-up" target="_blank" class="attribution__link">www.vecteezy.com</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Thumbnail for images.unsplash.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=800&amp;q=80</p><p class="attribution__title">Source: <a href="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=800&amp;q=80" target="_blank" class="attribution__link">images.unsplash.com</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Thumbnail for images.unsplash.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&amp;fit=crop&amp;w=800&amp;q=80</p><p class="attribution__title">Source: <a href="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" target="_blank" class="attribution__link">images.unsplash.com</a></p></div></li></ul></div></div></body></html>
